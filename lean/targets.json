@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204400-2BCF-HansonHellingerBallMajorizationMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, every center $p\\in\\mathcal P_d$, and every real radius $\\varepsilon>0$, does the closed ball\n$$\nB_\\varepsilon^H(p)=\\{q\\in\\mathcal P_d:H(p,q)\\le\\varepsilon\\}\n$$\ncontain a vector $r\\in B_\\varepsilon^H(p)$ such that $r\\prec q$ for every $q\\in B_\\varepsilon^H(p)$?",
+          "title": "Do Hellinger balls always have a majorization minimizer?",
+          "value": "This question asks whether a single distribution in each Hellinger ball maximizes every Schur-concave function over that ball by virtue of being majorized by all its members."
+        },
+        "zh": {
+          "statement": "对任意正整数 $d$、任意球心 $p\\in\\mathcal P_d$ 和任意实数半径 $\\varepsilon>0$，闭球\n$$\nB_\\varepsilon^H(p)=\\{q\\in\\mathcal P_d:H(p,q)\\le\\varepsilon\\}\n$$\n中是否总存在一个向量 $r\\in B_\\varepsilon^H(p)$，使得对每个 $q\\in B_\\varepsilon^H(p)$ 都有 $r\\prec q$？",
+          "title": "Hellinger 闭球是否总有主序最小元？",
+          "value": "本题问每个 Hellinger 闭球中是否都有一个概率向量被球内所有向量主序支配，从而同时达到球内所有舒尔凹函数的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric P. Hanson"
+        ],
+        "locator": "Chapter Eight, Question One, Hellinger distance clause, printed page 171, PDF page 187",
+        "path": "README.md",
+        "prior_credit": "Eric P. Hanson posed the Hellinger distance clause of Question One. The probability simplex, ball convention and majorization order follow Chapter Two. The definition of a majorization minimizer follows the display and the paragraph at the start of Chapter Three.",
+        "revision": "9e843324eba3852dfe467a5b9f75756fc74e59d9",
+        "sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112"
+      },
+      "state": "preparing",
+      "target_digest": "963ccd3d48fe01e355cd470bfc9fb37cbaa30339da8ec0b2c0ceef90bd2c2341"
+    }
+  }
 }
