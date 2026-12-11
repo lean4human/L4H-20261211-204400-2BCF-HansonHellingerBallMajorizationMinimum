@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The probability simplex is $\\mathcal P_d=\\{x\\in\\mathbb R^d:x_i\\ge 0\\text{ for all }i,\\ \\sum_{i=1}^d x_i=1\\}$.",
+      "id": "probability-simplex",
+      "lean_fragment": "  let isProbability : (Fin d → ℝ) → Prop := fun v =>\n    (∀ i, 0 ≤ v i) ∧ Finset.sum Finset.univ v = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the normalized Hellinger distance\n$$\nH(p,q)=\\sqrt{\\frac12\\sum_{i=1}^d\\bigl(\\sqrt{p_i}-\\sqrt{q_i}\\bigr)^2}.\n$$",
+      "id": "hellinger-closed-ball",
+      "lean_fragment": "  let inBall : (Fin d → ℝ) → ℝ → (Fin d → ℝ) → Prop := fun p ε q =>\n    isProbability q ∧\n      Real.sqrt ((1 / 2 : ℝ) * Finset.sum Finset.univ\n        (fun i : Fin d => (Real.sqrt (p i) - Real.sqrt (q i)) ^ 2)) ≤ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vector $x$, write $x_i^\\downarrow$ for its $i$th largest coordinate, counting multiplicity. Write $r\\prec q$ when\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$",
+      "id": "majorization",
+      "lean_fragment": "  let majorizedBy : (Fin d → ℝ) → (Fin d → ℝ) → Prop := fun r q =>\n    (∀ A : Finset (Fin d), A.card < d →\n      ∃ B : Finset (Fin d), B.card = A.card ∧ Finset.sum A r ≤ Finset.sum B q) ∧\n    Finset.sum Finset.univ r = Finset.sum Finset.univ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$, every center $p\\in\\mathcal P_d$, and every real radius $\\varepsilon>0$, does the closed ball\n$$\nB_\\varepsilon^H(p)=\\{q\\in\\mathcal P_d:H(p,q)\\le\\varepsilon\\}\n$$\ncontain a vector $r\\in B_\\varepsilon^H(p)$ such that $r\\prec q$ for every $q\\in B_\\varepsilon^H(p)$?",
+      "id": "ball-minimizer",
+      "lean_fragment": "∀ d : ℕ, 0 < d →\n  let isProbability : (Fin d → ℝ) → Prop := fun v =>\n    (∀ i, 0 ≤ v i) ∧ Finset.sum Finset.univ v = 1\n  let inBall : (Fin d → ℝ) → ℝ → (Fin d → ℝ) → Prop := fun p ε q =>\n    isProbability q ∧\n      Real.sqrt ((1 / 2 : ℝ) * Finset.sum Finset.univ\n        (fun i : Fin d => (Real.sqrt (p i) - Real.sqrt (q i)) ^ 2)) ≤ ε\n  let majorizedBy : (Fin d → ℝ) → (Fin d → ℝ) → Prop := fun r q =>\n    (∀ A : Finset (Fin d), A.card < d →\n      ∃ B : Finset (Fin d), B.card = A.card ∧ Finset.sum A r ≤ Finset.sum B q) ∧\n    Finset.sum Finset.univ r = Finset.sum Finset.univ q\n  ∀ p : Fin d → ℝ, isProbability p →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ r : Fin d → ℝ, inBall p ε r ∧ ∀ q : Fin d → ℝ, inBall p ε q → majorizedBy r q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e843324eba3852dfe467a5b9f75756fc74e59d9",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of one member of each closed Hellinger ball that is majorized by all its members. The question applies to every positive finite dimension, probability center and positive radius.",
+      "credit": "Eric P. Hanson posed the Hellinger distance subquestion in Chapter Eight, Question One, of his University of Cambridge doctoral thesis. Chapters Two and Three supply the order and ball conventions.",
+      "motivation": "A majorization minimizer would give one probability vector attaining the maximum of every Schur concave function over a given Hellinger ball.",
+      "statement": "For every positive integer $d$, every center $p\\in\\mathcal P_d$, and every real radius $\\varepsilon>0$, does the closed ball\n$$\nB_\\varepsilon^H(p)=\\{q\\in\\mathcal P_d:H(p,q)\\le\\varepsilon\\}\n$$\ncontain a vector $r\\in B_\\varepsilon^H(p)$ such that $r\\prec q$ for every $q\\in B_\\varepsilon^H(p)$?",
+      "title": "Do Hellinger balls always have a majorization minimizer?"
+    },
+    "zh": {
+      "contribution": "冻结命题把 Hellinger 闭球的子问形式化。对任意正整数维数、概率球心和正半径，询问球内是否有一个向量被同一闭球的所有成员主序支配。",
+      "credit": "Eric P. Hanson 在剑桥大学博士论文第八章第一问提出了 Hellinger 距离子问。主序和闭球的约定见第二章和第三章。",
+      "motivation": "若闭球有主序最小元，同一个概率向量就能同时达到该球内所有舒尔凹函数的最大值。",
+      "statement": "对任意正整数 $d$、任意球心 $p\\in\\mathcal P_d$ 和任意实数半径 $\\varepsilon>0$，闭球\n$$\nB_\\varepsilon^H(p)=\\{q\\in\\mathcal P_d:H(p,q)\\le\\varepsilon\\}\n$$\n中是否总存在一个向量 $r\\in B_\\varepsilon^H(p)$，使得对每个 $q\\in B_\\varepsilon^H(p)$ 都有 $r\\prec q$？",
+      "title": "Hellinger 闭球是否总有主序最小元？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204400-2BCF-HansonHellingerBallMajorizationMinimum",
+  "review_scope": {
+    "boundary_cases": "The simplex includes zero coordinates and admits dimension one. Points on the sphere belong to the ball and coordinate ties are counted with their multiplicities.",
+    "correspondence": {
+      "conclusion": "There exists a member of the given ball that is majorized by every member of that ball.",
+      "correspondence": "At each size the largest coordinate subset sum is the descending prefix sum. Comparing all subsets with a suitable subset of equal size gives exactly the prefix comparisons, with equality of totals recorded separately.",
+      "definitions": "The simplex and order follow Chapter Two. The closed-ball convention carries over to the standard normalized Hellinger distance. Chapter Three defines the majorization minimizer.",
+      "hypotheses": "The dimension is a positive natural number, the center is a probability vector and the radius is a positive real number.",
+      "reviewer": "site-review-i4PXkYZvg-kdih7c9cj9gICbeo_KFcd7yqW002tGRNI",
+      "scope": "This is the explicitly named Hellinger clause of the question on the finite probability simplex, across all positive radii.",
+      "source_statement": "Chapter Eight, Question One, explicitly asks whether Hellinger balls on the probability simplex admit majorization minimizers."
+    },
+    "dependencies": "The local predicates use Mathlib finite coordinate sets, finite sums, subset cardinalities and real square roots.",
+    "domains": "Real vectors are indexed by a finite coordinate set of specified positive dimension. The radius is a real number.",
+    "nonvacuity": "For each valid center and radius the center has distance zero from itself. The asserted witness is required to be in that ball.",
+    "preparer": "site-publication-9e843324eba3852dfe467a5b9f75756fc74e59d9",
+    "reviewer": "site-review-i4PXkYZvg-kdih7c9cj9gICbeo_KFcd7yqW002tGRNI",
+    "source_sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112",
+    "target_digest": "963ccd3d48fe01e355cd470bfc9fb37cbaa30339da8ec0b2c0ceef90bd2c2341"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric P. Hanson"
+    ],
+    "locator": "Chapter Eight, Question One, Hellinger distance clause, printed page 171, PDF page 187",
+    "path": "README.md",
+    "prior_credit": "Eric P. Hanson posed the Hellinger distance clause of Question One. The probability simplex, ball convention and majorization order follow Chapter Two. The definition of a majorization minimizer follows the display and the paragraph at the start of Chapter Three.",
+    "revision": "9e843324eba3852dfe467a5b9f75756fc74e59d9",
+    "sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112"
+  },
+  "source_digest": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112",
+  "sources": {
+    "README.md": {
+      "sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ d : ℕ, 0 < d →\n  let isProbability : (Fin d → ℝ) → Prop := fun v =>\n    (∀ i, 0 ≤ v i) ∧ Finset.sum Finset.univ v = 1\n  let inBall : (Fin d → ℝ) → ℝ → (Fin d → ℝ) → Prop := fun p ε q =>\n    isProbability q ∧\n      Real.sqrt ((1 / 2 : ℝ) * Finset.sum Finset.univ\n        (fun i : Fin d => (Real.sqrt (p i) - Real.sqrt (q i)) ^ 2)) ≤ ε\n  let majorizedBy : (Fin d → ℝ) → (Fin d → ℝ) → Prop := fun r q =>\n    (∀ A : Finset (Fin d), A.card < d →\n      ∃ B : Finset (Fin d), B.card = A.card ∧ Finset.sum A r ≤ Finset.sum B q) ∧\n    Finset.sum Finset.univ r = Finset.sum Finset.univ q\n  ∀ p : Fin d → ℝ, isProbability p →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ r : Fin d → ℝ, inBall p ε r ∧ ∀ q : Fin d → ℝ, inBall p ε q → majorizedBy r q\n)\n",
+    "state": "preparing",
+    "target_digest": "963ccd3d48fe01e355cd470bfc9fb37cbaa30339da8ec0b2c0ceef90bd2c2341"
+  },
+  "target_id": "proposition"
+}

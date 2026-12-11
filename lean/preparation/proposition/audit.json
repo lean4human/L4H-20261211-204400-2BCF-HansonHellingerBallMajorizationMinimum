@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coordinates are allowed. In dimension one the unit-sum condition forces the single coordinate to equal one.",
+      "clause": "probability-simplex",
+      "conclusion": "The predicate selects exactly the finite probability vectors used for centers and admissible members in the manuscript.",
+      "definitions": "A real function on the finite coordinate set represents a vector, and its full coordinate sum equals one.",
+      "dependencies": "The finite index set, real numbers and finite sums from Mathlib specify the simplex directly.",
+      "hypotheses": "The dimension is positive. The center and each witness or comparison point in the ball satisfy the probability predicate.",
+      "nonvacuity": "The simplex is nonempty in each positive dimension, since a point mass on one coordinate is admissible.",
+      "quantifiers": "Every coordinate of each simplex vector satisfies the nonnegativity condition.",
+      "scope_and_credit": "Hanson defines the simplex in Chapter Two on printed page seven, which supplies the domain of the Hellinger clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the radius is allowed. Square roots at zero coordinates are defined and require no interior assumption.",
+      "clause": "hellinger-closed-ball",
+      "conclusion": "Membership holds when the candidate is in the simplex and its normalized Hellinger distance from the center is at most the radius.",
+      "definitions": "The distance is the square root of one half of the sum of the squared differences of coordinate square roots.",
+      "dependencies": "The membership predicate uses the locally defined probability predicate, real square roots and finite sums from Mathlib.",
+      "hypotheses": "The statement supplies a probability center and a strictly positive radius. Ball membership requires a probability vector.",
+      "nonvacuity": "The center is a member because its distance from itself is zero, so there is always a comparison point.",
+      "quantifiers": "Membership is defined for every candidate vector at a fixed center and radius. The proposition ranges over every positive real radius.",
+      "scope_and_credit": "Chapter Two supplies the closed-ball convention and Chapter Eight names Hellinger distance. The manuscript specifies its standard normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sums for the empty subset are zero. Equality of totals handles full cardinality. Ties leave the maximum sum unchanged.",
+      "clause": "majorization",
+      "conclusion": "Taking a maximizing subset of the first vector yields each prefix inequality. Conversely a maximizing subset of the second vector dominates every corresponding subset of the first.",
+      "definitions": "At each fixed cardinality, the maximum subset sum equals the sum of that many largest coordinates, with ties counted with multiplicity.",
+      "dependencies": "The finite reformulation uses subsets, cardinalities and real sums. The order definition is independent of the distance.",
+      "hypotheses": "Both vectors have the same finite dimension. Equality of their complete sums is retained explicitly in the relation.",
+      "nonvacuity": "Choosing the same subset on both sides gives reflexivity, so a possible witness can be compared with itself.",
+      "quantifiers": "Lean checks each coordinate subset of the first vector of cardinality below the dimension, with a comparison subset of equal cardinality.",
+      "scope_and_credit": "The direction agrees with Hanson in Chapter Two, equation two dot three. The witness has the smaller descending prefix sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement covers dimension one, zero coordinates, ties and points on the sphere. It imposes no restriction on input coordinate order or witness uniqueness.",
+      "clause": "ball-minimizer",
+      "conclusion": "The target asserts the existence claim asked about by Hanson. A proof of its negation would answer the question in the negative.",
+      "definitions": "A majorization minimizer is a member of the ball that is majorized by every member of that same ball.",
+      "dependencies": "The proposition uses the three locally defined predicates and Mathlib. Its statement requires no prior solution.",
+      "hypotheses": "The center lies in the simplex and the radius is positive. The witness belongs to the ball and the comparison ranges over its members.",
+      "nonvacuity": "Each valid ball contains its center. The witness must also be a member, so the claim requires an actual feasible minimizer.",
+      "quantifiers": "For each positive dimension, probability center and positive real radius, one witness precedes the universal quantifier over comparison points.",
+      "scope_and_credit": "Eric P. Hanson explicitly asks the Hellinger subquestion in Chapter Eight, Question One. The Trureturing result concerns the separate Jensen–Shannon clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c782c00a3bd81703f28822e51e2f84f48a84940c8fe20fde1792cd5ee78ae3af",
+  "repository": "lean4human/L4H-20261211-204400-2BCF-HansonHellingerBallMajorizationMinimum",
+  "reviewer_operation": "site-review-i4PXkYZvg-kdih7c9cj9gICbeo_KFcd7yqW002tGRNI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire Hellinger clause in Chapter Eight, Question One, asks for a majorization minimizer of each Hellinger ball on the probability simplex. Chapters Two and Three supply the simplex, the positive-radius closed-ball convention, the descending partial-sum order and the requirement that one point in the ball be majorized by every member. The frozen manuscript and Lean target preserve the domains, the witness and comparison quantifiers, the closed inequality and equality of totals. The source names Hellinger distance without a normalization constant. The manuscript uses the standard normalization, and positive rescaling bijectively reparametrizes the positive radii. The remaining metric clauses have their own scope within the question.",
+  "source_digest": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112",
+  "target_id": "proposition"
+}
