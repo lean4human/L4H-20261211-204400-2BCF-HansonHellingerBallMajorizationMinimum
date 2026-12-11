@@ -24,6 +24,30 @@
           "value": "本题问每个 Hellinger 闭球中是否都有一个概率向量被球内所有向量主序支配，从而同时达到球内所有舒尔凹函数的最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The simplex includes zero coordinates and admits dimension one. Points on the sphere belong to the ball and coordinate ties are counted with their multiplicities.",
+        "correspondence": {
+          "conclusion": "There exists a member of the given ball that is majorized by every member of that ball.",
+          "correspondence": "At each size the largest coordinate subset sum is the descending prefix sum. Comparing all subsets with a suitable subset of equal size gives exactly the prefix comparisons, with equality of totals recorded separately.",
+          "definitions": "The simplex and order follow Chapter Two. The closed-ball convention carries over to the standard normalized Hellinger distance. Chapter Three defines the majorization minimizer.",
+          "hypotheses": "The dimension is a positive natural number, the center is a probability vector and the radius is a positive real number.",
+          "reviewer": "site-review-i4PXkYZvg-kdih7c9cj9gICbeo_KFcd7yqW002tGRNI",
+          "scope": "This is the explicitly named Hellinger clause of the question on the finite probability simplex, across all positive radii.",
+          "source_statement": "Chapter Eight, Question One, explicitly asks whether Hellinger balls on the probability simplex admit majorization minimizers."
+        },
+        "dependencies": "The local predicates use Mathlib finite coordinate sets, finite sums, subset cardinalities and real square roots.",
+        "domains": "Real vectors are indexed by a finite coordinate set of specified positive dimension. The radius is a real number.",
+        "evidence": {
+          "audit_sha256": "4434ab05338da643da36a68da4060ffc538bd73af38a9bd7c1bdff66cf59e05d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c782c00a3bd81703f28822e51e2f84f48a84940c8fe20fde1792cd5ee78ae3af"
+        },
+        "nonvacuity": "For each valid center and radius the center has distance zero from itself. The asserted witness is required to be in that ball.",
+        "preparer": "site-publication-9e843324eba3852dfe467a5b9f75756fc74e59d9",
+        "reviewer": "site-review-i4PXkYZvg-kdih7c9cj9gICbeo_KFcd7yqW002tGRNI",
+        "source_sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112",
+        "target_digest": "963ccd3d48fe01e355cd470bfc9fb37cbaa30339da8ec0b2c0ceef90bd2c2341"
+      },
       "source": {
         "authors": [
           "Eric P. Hanson"
@@ -34,7 +58,7 @@
         "revision": "9e843324eba3852dfe467a5b9f75756fc74e59d9",
         "sha256": "3eb3ba80ba20d25f815267a433260199a8c811790fa4b4ff3d5ffb2696c42112"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "963ccd3d48fe01e355cd470bfc9fb37cbaa30339da8ec0b2c0ceef90bd2c2341"
     }
   }
